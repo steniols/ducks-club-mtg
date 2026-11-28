@@ -9,13 +9,34 @@ import RpgGallery from "@/components/rpg/RpgGallery";
 import RpgDuck from "@/components/rpg/RpgDuck";
 import RpgHeroScene from "@/components/rpg/RpgHeroScene";
 import RpgSoundToggle from "@/components/rpg/RpgSoundToggle";
+import RpgThemeToggle from "@/components/rpg/RpgThemeToggle";
+
+const THEME_KEY = "ducks-club:tema";
+
+function readDark() {
+  try {
+    return localStorage.getItem(THEME_KEY) === "escuro";
+  } catch {
+    return false;
+  }
+}
 
 /**
- * DUCKS CLUB - Tema principal (RPG: pergaminho + madeira + floresta), rota "/".
+ * DUCKS CLUB - Tema principal (RPG: papel musgo ou modo escuro + madeira + floresta), rota "/".
  * Usa os mesmos dados de @/data/tournaments que o tema original (oculto em /classico).
  */
 export default function HomeRpg() {
   const [selectedTournamentId, setSelectedTournamentId] = useState(tournaments[tournaments.length - 1].id);
+  const [dark, setDark] = useState(readDark);
+
+  const changeTheme = (value: boolean) => {
+    setDark(value);
+    try {
+      localStorage.setItem(THEME_KEY, value ? "escuro" : "claro");
+    } catch {
+      // sem armazenamento: vale só nesta visita
+    }
+  };
 
   // A barra de rolagem da página pertence ao <html>; a classe aplica o estilo de madeira só nesta rota
   useEffect(() => {
@@ -29,10 +50,11 @@ export default function HomeRpg() {
   };
 
   return (
-    <div className="rpg min-h-screen pb-20 lg:pb-0">
+    <div className={`rpg min-h-screen pb-20 lg:pb-0 ${dark ? "rp-dark" : ""}`}>
       {/* Faixa do título sobre o cenário em pixel art (lago dos patos) */}
       <header className="relative h-[17rem] overflow-hidden border-b-4 border-[var(--rp-wood-dark)] sm:h-[19rem] 2xl:h-[22rem]">
         <RpgHeroScene />
+        <RpgThemeToggle dark={dark} onChange={changeTheme} />
         <RpgSoundToggle />
         <div className="relative flex justify-center px-4 pt-6 sm:pt-10 2xl:pt-14">
           <div className="rp-parch flex items-center gap-3 px-5 py-3 sm:gap-5 sm:px-10 sm:py-4">
@@ -79,7 +101,7 @@ export default function HomeRpg() {
         </main>
       </div>
 
-      <footer className="rp-wood mt-4 rounded-none border-x-0 border-b-0 px-4 py-6 text-[var(--rp-parch)] lg:px-6 2xl:px-10">
+      <footer className="rp-wood mt-4 rounded-none border-x-0 border-b-0 px-4 py-6 text-[var(--rp-on-wood)] lg:px-6 2xl:px-10">
         <div className="flex items-center gap-3">
           <img src="/ducks-logo.png" alt="" className="h-12 w-12" />
           <div>

@@ -7,4 +7,5 @@ export const duckCardImages: Record<string, string> = {
   Nona: "/manus-storage/nona-pato_c6597fa4.jpeg",
   Grabas: "/manus-storage/grabas-pato_e4bf6ab4.jpeg",
   Hovelha: "/manus-storage/hovelha-pato.jpg",
+  Stenio: "/manus-storage/stenio-pato-card.jpeg",
 };

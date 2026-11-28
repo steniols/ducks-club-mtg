@@ -27,10 +27,10 @@ export default function RpgDuck() {
       <p className="mb-4 text-[var(--rp-ink-soft)]">Honramos aquele que enfrentou a maior desventura</p>
       <div className="grid grid-cols-1 items-center gap-6 @2xl:grid-cols-[auto_minmax(0,1fr)]">
         {/* Cartaz do pato do mês */}
-        <div className="relative mx-auto w-full max-w-80 rotate-[-2deg] border-[3px] border-[var(--rp-wood-dark)] bg-[#ead29a] p-3 text-center shadow-[4px_4px_0_rgba(0,0,0,0.35)]">
+        <div className="relative mx-auto w-full max-w-80 rotate-[-2deg] border-[3px] border-[var(--rp-frame)] bg-[var(--rp-poster)] p-3 text-center shadow-[4px_4px_0_rgba(0,0,0,0.35)]">
           {/* Reincidente: quantas vezes este jogador já foi o pato */}
           {duckCount > 1 && (
-            <span className="rp-title absolute -right-4 -top-3 z-10 rotate-12 border-[3px] border-[var(--rp-wood-dark)] bg-[#f1c9b8] px-2 py-0.5 text-sm text-[var(--rp-red)] shadow-[3px_3px_0_rgba(0,0,0,0.35)]">
+            <span className="rp-title absolute -right-4 -top-3 z-10 rotate-12 border-[3px] border-[var(--rp-wood-dark)] bg-[var(--rp-card-red)] px-2 py-0.5 text-sm text-[var(--rp-red)] shadow-[3px_3px_0_rgba(0,0,0,0.35)]">
               🦆 {duckCount}º pato
             </span>
           )}
@@ -54,7 +54,7 @@ export default function RpgDuck() {
               { label: "Pontuação", value: `${entry?.points ?? 0} pontos`, num: true },
               { label: "Deck utilizado", value: entry?.decks[0] ?? "Desconhecido" },
             ].map(({ label, value, num }) => (
-              <div key={label} className="rounded border-2 border-[var(--rp-red)] bg-[#f1c9b8]/60 px-3 py-2">
+              <div key={label} className="rounded border-2 border-[var(--rp-red)] bg-[var(--rp-card-red)]/60 px-3 py-2">
                 <dt className="text-xs font-bold uppercase text-[var(--rp-ink-soft)]">{label}</dt>
                 <dd className={`mt-1 text-lg ${num ? "rp-num" : ""}`}>{value}</dd>
               </div>

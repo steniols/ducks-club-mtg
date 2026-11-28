@@ -19,7 +19,7 @@ export default function RpgChampion({ onViewTournament }: RpgChampionProps) {
         <div className="flex w-full rotate-[2deg] flex-col items-center">
           <div className="relative w-full max-w-72 sm:max-w-80">
             {/* Borda escura e sombra do cartaz do pato, com a foto ocupando todo o quadro; recorte 3:4 (retrato da cintura para cima) */}
-            <div className="rp-photo border-[3px] border-[var(--rp-wood-dark)] shadow-[4px_4px_0_rgba(0,0,0,0.35)]">
+            <div className="rp-photo border-[3px] border-[var(--rp-frame)] shadow-[4px_4px_0_rgba(0,0,0,0.35)]">
               {last.championPhoto && (
                 <img
                   src={last.championPhoto}
@@ -31,7 +31,7 @@ export default function RpgChampion({ onViewTournament }: RpgChampionProps) {
             </div>
             <PixelCrown className="absolute -right-5 -top-7 z-10 w-14 rotate-[20deg] sm:w-16" />
             {unbeaten && (
-              <span className="rp-title absolute -left-4 top-4 z-10 -rotate-12 border-[3px] border-[var(--rp-wood-dark)] bg-[var(--rp-gold)] px-2 py-0.5 text-sm text-[var(--rp-ink)] shadow-[3px_3px_0_rgba(0,0,0,0.35)]">
+              <span className="rp-title absolute -left-4 top-4 z-10 -rotate-12 border-[3px] border-[var(--rp-wood-dark)] bg-[var(--rp-gold)] px-2 py-0.5 text-sm text-[var(--rp-wood-dark)] shadow-[3px_3px_0_rgba(0,0,0,0.35)]">
                 Invicto {last.rounds}/{last.rounds}
               </span>
             )}

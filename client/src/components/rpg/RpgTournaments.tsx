@@ -11,8 +11,8 @@ export default function RpgTournaments({ selectedId, onSelect }: RpgTournamentsP
   const lastIndex = selected.players.length - 1;
 
   const highlights = [
-    { label: "Campeão", caption: "👑 Vencedor do torneio", name: selected.champion, photo: selected.championPhoto, tone: "border-[var(--rp-gold)] bg-[#f8e7a0]" },
-    { label: "O Pato", caption: "🦆 Último colocado", name: selected.duck, photo: selected.duckPhoto, tone: "border-[var(--rp-red)] bg-[#f1c9b8]" },
+    { label: "Campeão", caption: "👑 Vencedor do torneio", name: selected.champion, photo: selected.championPhoto, tone: "border-[var(--rp-gold)] bg-[var(--rp-card-gold)]" },
+    { label: "O Pato", caption: "🦆 Último colocado", name: selected.duck, photo: selected.duckPhoto, tone: "border-[var(--rp-red)] bg-[var(--rp-card-red)]" },
   ];
 
   return (
