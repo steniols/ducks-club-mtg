@@ -14,6 +14,8 @@ export interface Tournament {
   championPhotoFocus?: string;
   duck: string;
   duckPhoto?: string;
+  /** Número de rodadas (vitória = 3 pts); com ele o site sabe se o campeão saiu invicto. */
+  rounds?: number;
   players: Player[];
   decks: string[];
 }
@@ -257,6 +259,7 @@ export const tournaments: Tournament[] = [
     championPhotoFocus: "center top", // foto bem alta (já sem o enfeite da parede): alinha no topo para não cortar a cabeça
     duck: "Stenio",
     duckPhoto: "/manus-storage/stenio-pato-novembro.jpg",
+    rounds: 5,
     players: [
       { name: "Moa", points: 15, decks: ["Spy Combo"] },
       { name: "Xulze", points: 9, decks: ["Gruul Ramp"] },

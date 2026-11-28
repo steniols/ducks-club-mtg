@@ -2,16 +2,8 @@ import { useState } from "react";
 import { getCurrentDuck, tournaments } from "@/data/tournaments";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle, X } from "lucide-react";
+import { duckCardImages } from "@/data/duckCards";
 
-export const duckCardImages: Record<string, string> = {
-  Geniva: "/manus-storage/geniva-pato_d894997f.jpeg",
-  Passos: "/manus-storage/passos-pato_aa503c8c.jpeg",
-  Vitor: "/manus-storage/vitor-pato_2ccc74c7.jpeg",
-  Bruninho: "/manus-storage/bruno-pato_e147bbf7.jpeg",
-  Nona: "/manus-storage/nona-pato_c6597fa4.jpeg",
-  Grabas: "/manus-storage/grabas-pato_e4bf6ab4.jpeg",
-  Hovelha: "/manus-storage/hovelha-pato.jpg",
-};
 
 export default function DuckSection() {
   const currentDuck = getCurrentDuck();

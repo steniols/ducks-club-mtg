@@ -1,11 +1,14 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
+import { lazy, Suspense } from "react";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
 import HomeRpg from "./pages/HomeRpg";
+
+// Tema clássico só é baixado quando alguém abre /classico
+const Home = lazy(() => import("./pages/Home"));
 
 
 function Router() {
@@ -13,7 +16,11 @@ function Router() {
     <Switch>
       <Route path={"/"} component={HomeRpg} />
       {/* Tema original: oculto, sem links no site, acessível apenas pela URL */}
-      <Route path={"/classico"} component={Home} />
+      <Route path={"/classico"}>
+        <Suspense fallback={null}>
+          <Home />
+        </Suspense>
+      </Route>
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

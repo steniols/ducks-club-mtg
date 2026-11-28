@@ -81,13 +81,13 @@ export default function RpgTournaments({ selectedId, onSelect }: RpgTournamentsP
                 index === 0 ? "bg-[var(--rp-gold)]/30" : index === lastIndex ? "bg-[var(--rp-red)]/15" : ""
               }`}
             >
-              <td className="py-1.5 font-bold">{index + 1}</td>
+              <td className="rp-num py-1.5">{index + 1}</td>
               <td className="py-1.5">
                 <span className="font-bold">{player.name}</span>
                 <span className="block text-sm text-[var(--rp-ink-soft)] sm:hidden">{player.decks.join(", ")}</span>
               </td>
               <td className="hidden py-1.5 text-[var(--rp-ink-soft)] sm:table-cell">{player.decks.join(", ")}</td>
-              <td className="py-1.5 text-right font-bold tabular-nums">{player.points}</td>
+              <td className="rp-num py-1.5 text-right">{player.points}</td>
             </tr>
           ))}
         </tbody>

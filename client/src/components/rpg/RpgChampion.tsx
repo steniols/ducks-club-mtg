@@ -9,6 +9,8 @@ export default function RpgChampion({ onViewTournament }: RpgChampionProps) {
   const last = tournaments[tournaments.length - 1];
   const entry = last.players.find((p) => p.name === last.champion);
   const titles = calculatePlayerStats().find((p) => p.name === last.champion)?.championships ?? 1;
+  // Invicto: venceu todas as rodadas (3 pts por vitória)
+  const unbeaten = last.rounds !== undefined && entry?.points === last.rounds * 3;
 
   return (
     <RpgPanel id="inicio" title="Campeão Atual" className="flex flex-col">
@@ -16,18 +18,23 @@ export default function RpgChampion({ onViewTournament }: RpgChampionProps) {
         {/* Quadro levemente torto, fazendo par com o cartaz do pato (inclinado para o outro lado) */}
         <div className="flex w-full rotate-[2deg] flex-col items-center">
           <div className="relative w-full max-w-72 sm:max-w-80">
-            {/* Borda escura e sombra do cartaz do pato, com a foto ocupando todo o quadro; recorte 4:5 (retrato da cintura para cima) */}
+            {/* Borda escura e sombra do cartaz do pato, com a foto ocupando todo o quadro; recorte 3:4 (retrato da cintura para cima) */}
             <div className="rp-photo border-[3px] border-[var(--rp-wood-dark)] shadow-[4px_4px_0_rgba(0,0,0,0.35)]">
               {last.championPhoto && (
                 <img
                   src={last.championPhoto}
                   alt={last.champion}
-                  className="block aspect-[4/5] w-full object-cover"
+                  className="block aspect-[3/4] w-full object-cover"
                   style={{ objectPosition: last.championPhotoFocus ?? "center 40%" }}
                 />
               )}
             </div>
             <PixelCrown className="absolute -right-5 -top-7 z-10 w-14 rotate-[20deg] sm:w-16" />
+            {unbeaten && (
+              <span className="rp-title absolute -left-4 top-4 z-10 -rotate-12 border-[3px] border-[var(--rp-wood-dark)] bg-[var(--rp-gold)] px-2 py-0.5 text-sm text-[var(--rp-ink)] shadow-[3px_3px_0_rgba(0,0,0,0.35)]">
+                Invicto {last.rounds}/{last.rounds}
+              </span>
+            )}
           </div>
           <p className="rp-plate -mt-3 text-xl sm:text-2xl">{last.champion}</p>
         </div>
@@ -35,15 +42,15 @@ export default function RpgChampion({ onViewTournament }: RpgChampionProps) {
         <dl className="mt-4 grid w-full grid-cols-3 gap-2 text-sm">
           <div>
             <dt className="text-[var(--rp-ink-soft)]">Pontos</dt>
-            <dd className="text-lg font-bold">{entry?.points ?? "-"}</dd>
+            <dd className="rp-num text-lg">{entry?.points ?? "-"}</dd>
           </div>
           <div>
             <dt className="text-[var(--rp-ink-soft)]">Títulos</dt>
-            <dd className="text-lg font-bold">👑 {titles}</dd>
+            <dd className="rp-num text-lg">👑 {titles}</dd>
           </div>
           <div>
             <dt className="text-[var(--rp-ink-soft)]">Torneio</dt>
-            <dd className="text-lg font-bold">#{last.id}</dd>
+            <dd className="rp-num text-lg">#{last.id}</dd>
           </div>
         </dl>
         <p className="mt-2 text-[var(--rp-ink-soft)]">

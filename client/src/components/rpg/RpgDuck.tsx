@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { duckCardImages } from "@/components/DuckSection";
-import { tournaments } from "@/data/tournaments";
+import { duckCardImages } from "@/data/duckCards";
+import { calculatePlayerStats, tournaments } from "@/data/tournaments";
 import RpgPanel from "./RpgPanel";
 import RpgLightbox from "./RpgLightbox";
 
@@ -8,6 +8,7 @@ export default function RpgDuck() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const last = tournaments[tournaments.length - 1];
   const entry = last.players.find((p) => p.name === last.duck);
+  const duckCount = calculatePlayerStats().find((p) => p.name === last.duck)?.duckCount ?? 1;
 
   const duckCards = [...tournaments]
     .reverse()
@@ -26,7 +27,13 @@ export default function RpgDuck() {
       <p className="mb-4 text-[var(--rp-ink-soft)]">Honramos aquele que enfrentou a maior desventura</p>
       <div className="grid grid-cols-1 items-center gap-6 @2xl:grid-cols-[auto_minmax(0,1fr)]">
         {/* Cartaz do pato do mês */}
-        <div className="mx-auto w-full max-w-80 rotate-[-2deg] border-[3px] border-[var(--rp-wood-dark)] bg-[#ead29a] p-3 text-center shadow-[4px_4px_0_rgba(0,0,0,0.35)]">
+        <div className="relative mx-auto w-full max-w-80 rotate-[-2deg] border-[3px] border-[var(--rp-wood-dark)] bg-[#ead29a] p-3 text-center shadow-[4px_4px_0_rgba(0,0,0,0.35)]">
+          {/* Reincidente: quantas vezes este jogador já foi o pato */}
+          {duckCount > 1 && (
+            <span className="rp-title absolute -right-4 -top-3 z-10 rotate-12 border-[3px] border-[var(--rp-wood-dark)] bg-[#f1c9b8] px-2 py-0.5 text-sm text-[var(--rp-red)] shadow-[3px_3px_0_rgba(0,0,0,0.35)]">
+              🦆 {duckCount}º pato
+            </span>
+          )}
           <p className="rp-title text-3xl tracking-widest text-[var(--rp-red)]">O PATO</p>
           <p className="text-sm font-bold uppercase">
             {last.month} {last.year}
@@ -43,13 +50,13 @@ export default function RpgDuck() {
         <div>
           <dl className="grid gap-2 @md:grid-cols-3">
             {[
-              { label: "Posição no último torneio", value: `🥚 ${last.players.length}º lugar` },
-              { label: "Pontuação", value: `${entry?.points ?? 0} pontos` },
+              { label: "Posição no último torneio", value: `🥚 ${last.players.length}º lugar`, num: true },
+              { label: "Pontuação", value: `${entry?.points ?? 0} pontos`, num: true },
               { label: "Deck utilizado", value: entry?.decks[0] ?? "Desconhecido" },
-            ].map(({ label, value }) => (
+            ].map(({ label, value, num }) => (
               <div key={label} className="rounded border-2 border-[var(--rp-red)] bg-[#f1c9b8]/60 px-3 py-2">
                 <dt className="text-xs font-bold uppercase text-[var(--rp-ink-soft)]">{label}</dt>
-                <dd className="mt-1 text-lg font-bold">{value}</dd>
+                <dd className={`mt-1 text-lg ${num ? "rp-num" : ""}`}>{value}</dd>
               </div>
             ))}
           </dl>

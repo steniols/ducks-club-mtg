@@ -37,7 +37,7 @@ export default function RpgMetagame() {
                   style={{ width: `${(deck.appearances / max) * 100}%`, background: deck.color }}
                 />
               </span>
-              <span className="text-right text-sm font-bold tabular-nums">{percentage.toFixed(1).replace(".", ",")}%</span>
+              <span className="rp-num text-right text-sm">{percentage.toFixed(1).replace(".", ",")}%</span>
             </li>
           );
         })}

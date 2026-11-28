@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { galleryImages } from "@/components/GallerySection";
+import { galleryImages } from "@/data/gallery";
 import RpgPanel from "./RpgPanel";
 import RpgLightbox from "./RpgLightbox";
 

@@ -24,14 +24,14 @@ export default function RpgRanking() {
       <ol className="space-y-1">
         {visible.map((player, index) => (
           <li key={player.name} className="flex items-baseline gap-2 text-lg">
-            <span className="w-8 shrink-0 text-right font-bold">{medals[index] ?? `${index + 1}.`}</span>
+            <span className="rp-num w-8 shrink-0 text-right">{medals[index] ?? `${index + 1}.`}</span>
             <span className="min-w-0 truncate font-bold">{player.name}</span>
             <span className="text-sm text-[var(--rp-ink-soft)]">
               {player.championships > 0 && `👑${player.championships}`}
               {player.duckCount > 0 && ` 🦆${player.duckCount}`}
             </span>
             <span className="mx-1 min-w-4 flex-1 border-b-2 border-dotted border-[var(--rp-ink-soft)]/50" aria-hidden="true" />
-            <span className="font-bold tabular-nums">{player.totalPoints}</span>
+            <span className="rp-num">{player.totalPoints}</span>
           </li>
         ))}
       </ol>
