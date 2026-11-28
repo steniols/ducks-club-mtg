@@ -10,6 +10,8 @@ export interface Tournament {
   year: number;
   champion: string;
   championPhoto?: string;
+  /** Ponto de foco da foto do campeão no recorte 4:5 (CSS object-position); padrão "center 40%". */
+  championPhotoFocus?: string;
   duck: string;
   duckPhoto?: string;
   players: Player[];
@@ -54,7 +56,7 @@ export const tournaments: Tournament[] = [
       { name: "Bil", points: 9, decks: ["Madness Burn"] },
       { name: "Renan", points: 6, decks: ["Jund Wildfire"] },
       { name: "Hovelha", points: 6, decks: ["Jund Wildfire"] },
-      { name: "Steniols", points: 6, decks: ["Madness Burn"] },
+      { name: "Stenio", points: 6, decks: ["Madness Burn"] },
       { name: "Adriano", points: 6, decks: ["GlintBlade"] },
       { name: "Geniva", points: 3, decks: ["White Weenie"] },
     ],
@@ -70,7 +72,7 @@ export const tournaments: Tournament[] = [
     duckPhoto: "/manus-storage/vitor_ccc9bbc4_85199291.png",
     players: [
       { name: "Farinha", points: 15, decks: ["Jeskai Synthesizer"] },
-      { name: "Steniols", points: 12, decks: ["White Weenie"] },
+      { name: "Stenio", points: 12, decks: ["White Weenie"] },
       { name: "Xulze", points: 10, decks: ["RG Monsters"] },
       { name: "Will", points: 9, decks: ["Spy Walls"] },
       { name: "Adriano", points: 8, decks: ["Grixis Affinity"] },
@@ -96,7 +98,7 @@ export const tournaments: Tournament[] = [
       { name: "Moa", points: 15, decks: ["Walls Combo"] },
       { name: "Robertinho", points: 12, decks: ["Jund Wildfire"] },
       { name: "Farinha", points: 9, decks: ["Mono Black Sacrifice"] },
-      { name: "Steniols", points: 9, decks: ["UB Terror"] },
+      { name: "Stenio", points: 9, decks: ["UB Terror"] },
       { name: "Will", points: 9, decks: ["Bogles"] },
       { name: "Igor", points: 9, decks: ["GlintBlade"] },
       { name: "Adriano", points: 7, decks: ["Grixis Affinity"] },
@@ -123,7 +125,7 @@ export const tournaments: Tournament[] = [
       { name: "Will", points: 9, decks: ["Mono U Faeries"] },
       { name: "Moa", points: 9, decks: ["Spy Walls"] },
       { name: "Xulze", points: 9, decks: ["Grixis Affinity"] },
-      { name: "Steniols", points: 9, decks: ["Tron Monsters"] },
+      { name: "Stenio", points: 9, decks: ["Tron Monsters"] },
       { name: "Vitor", points: 8, decks: ["BG Gardens"] },
       { name: "Renan", points: 6, decks: ["Mono U Faeries"] },
       { name: "Farinha", points: 6, decks: ["Jeskayy Ephemerate"] },
@@ -174,7 +176,7 @@ export const tournaments: Tournament[] = [
       { name: "Will", points: 9, decks: ["Mono Red Madness"] },
       { name: "Passos", points: 8, decks: ["UB Affinity"] },
       { name: "Vitor", points: 7, decks: ["White Weenie"] },
-      { name: "Steniols", points: 6, decks: ["Mono Red Rally"] },
+      { name: "Stenio", points: 6, decks: ["Mono Red Rally"] },
       { name: "Robertinho", points: 6, decks: ["Mono Black Devotion"] },
       { name: "Adriano", points: 6, decks: ["Jund Wildfire"] },
       { name: "Farinha", points: 6, decks: ["Boros Bully"] },
@@ -245,6 +247,26 @@ export const tournaments: Tournament[] = [
       { name: "Hovelha", points: 0, decks: ["Mono White Convoke"] },
     ],
     decks: ["Mono White Convoke", "UB Faeries", "Walls Combo", "Mono U Terror", "UW Familiars", "BW Blade", "UB Control"],
+  },
+  {
+    id: 11,
+    month: "Novembro",
+    year: 2026,
+    champion: "Moa",
+    championPhoto: "/manus-storage/moa-campeao-novembro.jpeg",
+    championPhotoFocus: "center top", // foto bem alta (já sem o enfeite da parede): alinha no topo para não cortar a cabeça
+    duck: "Stenio",
+    duckPhoto: "/manus-storage/stenio-pato-novembro.jpg",
+    players: [
+      { name: "Moa", points: 15, decks: ["Spy Combo"] },
+      { name: "Xulze", points: 9, decks: ["Gruul Ramp"] },
+      { name: "Robertinho", points: 9, decks: ["Jund"] },
+      { name: "Hovelha", points: 7, decks: ["Petitions Combo"] },
+      { name: "Geniva", points: 7, decks: ["BW Blade"] },
+      { name: "Passos", points: 7, decks: ["BW Blade"] },
+      { name: "Stenio", points: 4, decks: ["UR Skred"] },
+    ],
+    decks: ["Spy Combo", "Gruul Ramp", "Jund", "Petitions Combo", "BW Blade", "UR Skred"],
   },
 ];
 
@@ -367,9 +389,6 @@ export const calculatePlayerStats = () => {
   } = {};
 
   const normalizePlayerName = (name: string): string => {
-    // O nome apareceu como “Steniols” nos torneios anteriores e como “Stenio”
-    // nos torneios mais recentes; ambos representam o mesmo jogador.
-    if (name === "Steniols" || name === "Stenio") return "Stenio";
     // “Bruno” e “Bruninho” representam o mesmo jogador no histórico.
     if (name === "Bruno" || name === "Bruninho") return "Bruninho";
     return name;

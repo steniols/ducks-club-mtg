@@ -80,6 +80,13 @@ export const galleryImages: GalleryImage[] = [
     url: "/manus-storage/galeria-outubro_39a7287d.jpeg",
     description: "Torneio de Outubro - Stenio conquista o título!",
   },
+  {
+    id: 11,
+    month: "Novembro",
+    year: 2026,
+    url: "/manus-storage/galeria-novembro.jpeg",
+    description: "Torneio de Novembro - Moa invicto, 5 vitórias em 5 rodadas!",
+  },
 ];
 
 export default function GallerySection() {

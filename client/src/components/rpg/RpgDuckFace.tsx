@@ -8,6 +8,7 @@ import { listenForAudioUnlock, playQuack } from "./duckSound";
  */
 const duckFaces: Record<string, string> = {
   Hovelha: "/faces/hovelha.png",
+  Stenio: "/faces/stenio.png",
 };
 
 const SHOW_MS = 4200;

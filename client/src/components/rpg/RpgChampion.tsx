@@ -22,7 +22,8 @@ export default function RpgChampion({ onViewTournament }: RpgChampionProps) {
                 <img
                   src={last.championPhoto}
                   alt={last.champion}
-                  className="block aspect-[4/5] w-full object-cover object-[center_40%]"
+                  className="block aspect-[4/5] w-full object-cover"
+                  style={{ objectPosition: last.championPhotoFocus ?? "center 40%" }}
                 />
               )}
             </div>
