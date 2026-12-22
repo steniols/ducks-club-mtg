@@ -477,3 +477,25 @@ html.rpg-page,
   24%, 74% { opacity: 1; transform: scale(1); }
   76%, 100% { opacity: 0; transform: scale(1); }
 }
+
+/* Retrospectiva (/retrospectiva): entradas em degraus, no clima pixel art */
+.rpg .rc-rise { animation: rc-rise 0.5s steps(5, end) both; }
+@keyframes rc-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rpg .rc-pop { animation: rc-pop 0.45s steps(5, end) both; }
+@keyframes rc-pop {
+  0% { opacity: 0; transform: scale(0.5); }
+  70% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.rpg .rc-bar { transform-origin: left; animation: rc-bar 1.2s steps(12, end) both; }
+@keyframes rc-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rpg .rc-bounce { animation: rc-bounce 1.2s steps(1, end) infinite; }
+@keyframes rc-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.rpg .rc-wobble { animation: rc-pop 0.45s steps(5, end) both, rc-wobble 0.6s steps(1, end) 1.5s infinite; }
+@keyframes rc-wobble { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .rpg .rc-rise, .rpg .rc-pop, .rpg .rc-bar, .rpg .rc-bounce, .rpg .rc-wobble { animation: none; }
+}

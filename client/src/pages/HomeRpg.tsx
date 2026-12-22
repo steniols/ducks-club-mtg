@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from "wouter";
+import { Clapperboard } from "lucide-react";
 import { tournaments } from "@/data/tournaments";
 import RpgSidebar, { scrollToId } from "@/components/rpg/RpgSidebar";
 import RpgChampion from "@/components/rpg/RpgChampion";
@@ -33,7 +35,7 @@ export default function HomeRpg() {
       <header className="relative h-[17rem] overflow-hidden border-b-4 border-[var(--rp-wood-dark)] sm:h-[19rem] 2xl:h-[22rem]">
         <RpgHeroScene />
         <RpgSoundToggle />
-        <div className="relative flex justify-center px-4 pt-6 sm:pt-10 2xl:pt-14">
+        <div className="relative flex flex-col items-center px-4 pt-6 sm:pt-10 2xl:pt-14">
           <div className="rp-parch flex items-center gap-3 px-5 py-3 sm:gap-5 sm:px-10 sm:py-4">
             <img
               src="/ducks-logo.png"
@@ -47,6 +49,10 @@ export default function HomeRpg() {
               <p className="rp-title mt-1 text-xs tracking-[0.3em] text-[var(--rp-ink-soft)] sm:text-sm">MTG TOURNAMENTS</p>
             </div>
           </div>
+          <Link href="/retrospectiva" className="rp-btn mt-3 text-sm sm:text-base">
+            <Clapperboard className="h-4 w-4" aria-hidden="true" />
+            Retrospectiva {tournaments[tournaments.length - 1].year}
+          </Link>
         </div>
       </header>
 

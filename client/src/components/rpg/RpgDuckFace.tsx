@@ -6,7 +6,7 @@ import { listenForAudioUnlock, playQuack } from "./duckSound";
  * Rostos recortados (PNG com fundo transparente) dos patos do mês.
  * Para um novo pato, adicione o recorte em client/public/faces/ e registre aqui.
  */
-const duckFaces: Record<string, string> = {
+export const duckFaces: Record<string, string> = {
   Bruninho: "/faces/bruninho.png",
   Hovelha: "/faces/hovelha.png",
   Stenio: "/faces/stenio.png",

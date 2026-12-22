@@ -9,6 +9,8 @@ import HomeRpg from "./pages/HomeRpg";
 
 // Tema clássico só é baixado quando alguém abre /classico
 const Home = lazy(() => import("./pages/Home"));
+// Retrospectiva do ano: página à parte, baixada só quando aberta
+const Recap = lazy(() => import("./pages/Recap"));
 
 
 function Router() {
@@ -19,6 +21,11 @@ function Router() {
       <Route path={"/classico"}>
         <Suspense fallback={null}>
           <Home />
+        </Suspense>
+      </Route>
+      <Route path={"/retrospectiva"}>
+        <Suspense fallback={null}>
+          <Recap />
         </Suspense>
       </Route>
       <Route path={"/404"} component={NotFound} />
