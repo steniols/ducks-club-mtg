@@ -7,6 +7,7 @@ import { listenForAudioUnlock, playQuack } from "./duckSound";
  * Para um novo pato, adicione o recorte em client/public/faces/ e registre aqui.
  */
 const duckFaces: Record<string, string> = {
+  Bruninho: "/faces/bruninho.png",
   Hovelha: "/faces/hovelha.png",
   Stenio: "/faces/stenio.png",
 };

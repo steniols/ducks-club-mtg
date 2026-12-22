@@ -85,4 +85,11 @@ export const galleryImages: GalleryImage[] = [
     url: "/manus-storage/galeria-novembro.jpeg",
     description: "Torneio de Novembro - Moa invicto, 5 vitórias em 5 rodadas!",
   },
+  {
+    id: 12,
+    month: "Dezembro",
+    year: 2026,
+    url: "/manus-storage/galeria-dezembro.jpeg",
+    description: "Torneio de Dezembro - Hovelha invicto, 4 vitórias em 4 rodadas!",
+  },
 ];
